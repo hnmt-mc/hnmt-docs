@@ -24,6 +24,7 @@ export default defineConfig({
       { label: '釣りと料理', items: [{ autogenerate: { directory: 'fishing' } }] },
       { label: 'お酒と飲料', items: [{ autogenerate: { directory: 'brewing'}}]},
       { label: 'Townyの使い方', items: [{ autogenerate: { directory: 'towny' } }] },
+      { label: '⚔️ 戦争', items: [{ autogenerate: { directory: 'war' } }] },
       { label: 'QuickShopの使い方', items: [
         { label: '🛒 お店で取引する', slug: 'town/shops' },
         { autogenerate: { directory: 'quickshop' } },
