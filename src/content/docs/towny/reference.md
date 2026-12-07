@@ -117,7 +117,7 @@ sidebar:
 - [公式コマンドWiki](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) — 併読用。基準版と異なる古い表記は、このガイドでは実装に合わせています
 
 `/townyadmin`・`/townyworld`、監視や管理回避のモード、コンソール専用操作は対象外です。
-TownyChatの一般プレイヤー向け操作は[チャットのガイド](../../town/chat/)に分けています。
+TownyChatの一般プレイヤー向け操作は[チャットのガイド](../../life/chat/)に分けています。
 戦争・資源・課税などを追加する別プラグインのコマンドは、導入が確認できたものから別途扱います。
 
 Towny更新時は`/towny version`とリリースの版を照合し、変更されたコマンドの書式・費用・対象範囲を確認してから記事を更新します

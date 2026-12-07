@@ -2,7 +2,7 @@
 title: 🛒 お店で取引する
 description: QuickShop-Hikariで買い物をするところから、自分のお店の運営まで案内します
 sidebar:
-  order: 1
+  order: 0
 ---
 
 集めた素材を売ったり、建築に足りないものを買い足したり！
