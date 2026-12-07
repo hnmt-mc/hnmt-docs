@@ -44,4 +44,5 @@ sidebar:
 | `/tfly town off` | 町長・`assistant` | 町での飛行を止める |
 | `/tfly plot on`・`off` | 区画の持ち主・町長・`assistant` | 今いる区画の飛行を許可・禁止する |
 
-[役職](../../towny/ranks/#町の役職)の`comayor`だけを持つ人は、この設定を変えられません。
+[役職](../../towny/ranks/#町の役職)の`comayor`も、次の更新からこの設定を変えられます。
+更新がサーバーに入るまでは、町長と`assistant`だけです。
