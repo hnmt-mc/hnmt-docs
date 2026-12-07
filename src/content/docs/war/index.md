@@ -9,7 +9,7 @@ sidebar:
 Paper 1.21.11 / Towny で動きます。SiegeWar は使いません。
 
 :::note
-このページは `1.15.0` の実装に合わせています。
+このページは `1.16.0` の実装に合わせています。
 数値は既定値です。実際のサーバーでは運営の設定で変わることがあります。
 :::
 
@@ -457,17 +457,17 @@ squaremap の地図には、戦争地域の輪郭だけが出ます。ビーコ�
 
 ### 4.5 タブ補完
 
-次の候補が出ます。
+次の候補が出ます。**運営権限のコマンドは、権限がない人には出ません。**
 
 - `/war` … サブコマンド（権限のあるものだけ）
-- `/war declare` … 国王は町名、運営は国名のあと町名
-- `/war end` … 動いている戦争のID
-- `/war siege start` … 町名
+- `/war declare` … 国王は町名と目的、運営は国名のあと町名と目的
+- `/war end` … 動いている戦争のID（運営のみ）
+- `/war siege start` … 町名（運営のみ）
 - `/war info` … hud
 - `/war soldier add` … 攻撃側 / 防衛側 / オンラインのプレイヤー名
 - `/war soldier remove` … オンラインのプレイヤー名
 - `/war soldier list` … 攻撃側 / 防衛側
-- `/war session` … start / stop
+- `/war session` … start / stop（運営のみ。権限がない人は `/war session` だけ）
 - `/war call` … list / accept / decline / 国名
 - `/war call accept`・`decline` … 届いている要請ID
 - `/war lodestone` … place / status / remove
