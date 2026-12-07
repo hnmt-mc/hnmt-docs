@@ -72,7 +72,7 @@ sidebar:
 | `/nation king ?` | 国王向けヘルプを見る。`/nation leader ?`も同じ |
 
 国家の役職は町の役職と別です。
-国家の`helper`・`assistant`の権限は[ランク・役職](../ranks/#国家の役職)で確認できます。
+国家の`coking`・`assistant`・`diplomat`などの権限は[ランク・役職](../ranks/#国家の役職)で確認できます。
 
 ## 名前・首都・案内の設定
 
