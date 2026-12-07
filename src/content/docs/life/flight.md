@@ -38,8 +38,10 @@ sidebar:
 
 | コマンド | 使える人 | できること |
 | --- | --- | --- |
-| `/tfly town all` | 町長・副町長 | 町で飛べる人を全員にする |
-| `/tfly town ally` | 町長・副町長 | 同盟の人まで飛べるようにする |
-| `/tfly town resident` | 町長・副町長 | 住民だけにする |
-| `/tfly town off` | 町長・副町長 | 町での飛行を止める |
-| `/tfly plot on`・`off` | 区画の持ち主・町長・副町長 | 今いる区画の飛行を許可・禁止する |
+| `/tfly town all` | 町長・`assistant` | 町で飛べる人を全員にする |
+| `/tfly town ally` | 町長・`assistant` | 同盟の人まで飛べるようにする |
+| `/tfly town resident` | 町長・`assistant` | 住民だけにする |
+| `/tfly town off` | 町長・`assistant` | 町での飛行を止める |
+| `/tfly plot on`・`off` | 区画の持ち主・町長・`assistant` | 今いる区画の飛行を許可・禁止する |
+
+[役職](../../towny/ranks/#町の役職)の`comayor`だけを持つ人は、この設定を変えられません。
