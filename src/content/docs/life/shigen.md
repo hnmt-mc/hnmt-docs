@@ -5,10 +5,6 @@ sidebar:
   order: 12
 ---
 
-:::caution[公開時期]
-資源ワールドは準備中です。公開日はDiscordでお知らせします。公開前は `/shigen` で移動できません。
-:::
-
 資源ワールドは、建築や採掘を自由に楽しむためのワールドです。メイン鯖とは別のワールドで、毎月作り直されます。
 
 以下では、日ノ本鯖を「メイン鯖」、資源ワールドのある鯖を「資源鯖」と呼びます。
@@ -40,9 +36,11 @@ sidebar:
 
 ### 借りる・延ばす
 
+貸し切りのコマンドは`/rental`です。`/rental`だけを実行すると、メニューが開きます。
+
 ```text
-/shigen rent 金額
-/shigen extend 金額
+/rental rent 金額
+/rental extend 金額
 ```
 
 - 金額から期間を計算します。端数は分単位で切り捨てます。
@@ -52,10 +50,10 @@ sidebar:
 ### 人を入れる・入場券
 
 ```text
-/shigen allow プレイヤー名
-/shigen deny プレイヤー名
-/shigen ticket 価格
-/shigen ticket buy
+/rental allow プレイヤー名
+/rental deny プレイヤー名
+/rental ticket 価格
+/rental ticket buy
 ```
 
 - 借り主と、許可した人が入れます。運営が確認のため入ることがあります。
@@ -65,19 +63,19 @@ sidebar:
 ### 状態を確認する・入る
 
 ```text
-/shigen info
-/shigen enter
-/shigen gui
+/rental info
+/rental enter
+/rental
 ```
 
-`/shigen gui` では、1・3・6・12・24時間のボタンから借りられます。  
+`/rental`のメニューでは、1・3・6・12・24時間のボタンから借りられます。  
 入場・情報・入場券の購入・PvPの切り替えも画面から行えます。
 
 ### PvP
 
 ```text
-/shigen pvp on
-/shigen pvp off
+/rental pvp on
+/rental pvp off
 ```
 
 貸し切りワールドの PvP を切り替えます。借りた直後の既定は、サーバーの設定に従います。
@@ -91,10 +89,6 @@ sidebar:
 - 誰もいなくなって5分たったワールドは、自動でアンロードされます。
 
 複数の貸し切りを持つこともできます。延長・許可・価格・PvP・情報は、いちばん新しい契約を操作します。入る・入場券は別の契約になることがあります。
-
-## 運営向けのコマンド
-
-`/shigen close プレイヤー名` は、運営が契約を強制終了します。返金はありません。
 
 ## 注意
 

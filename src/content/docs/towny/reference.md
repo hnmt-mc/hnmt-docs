@@ -27,7 +27,7 @@ sidebar:
 | `/resident toggle pvp`・`fire`・`explosion`・`mobs` | [自分の土地の環境設定](../land-settings/#区画のpvp環境を変える) |
 | `/towny map`・`prices`・`time`・`top`・`tree`・`universe`・`version` | [全体情報とランキング](../information/) |
 | `/towny switches`・`itemuse`・`allowedblocks`・`wildsblocks`・`plotclearblocks` | [対象のブロック・アイテム](../information/#サーバー全体の情報を見る) |
-| `/resident jail`・`jail paybail` | [投獄と保釈](../jails/) |
+| `/resident jail` | [投獄と保釈](../jails/) |
 | `/nation`・`list`・`online`・`townlist`・`ranklist`・`allylist`・`enemylist`・`spawn`・`townoutposts` | [国家の情報と移動](../nations/) |
 | `/town deposit`・`/nation deposit` | [銀行への入金](../economy/#入金と出金) |
 
@@ -36,7 +36,7 @@ sidebar:
 | コマンド・機能 | 説明のあるページ |
 | --- | --- |
 | `/town new`・`create` | [町をつくる](../town-land/#町をつくる) |
-| `/town claim`・`unclaim`・`buy bonus`・`cede plot`・`takeoverclaim` | [領土の取得と解除](../town-land/) |
+| `/town claim`・`unclaim`・`cede plot` | [領土の取得と解除](../town-land/) |
 | `/town set homeblock`・`spawn`・`outpost`・`spawncost` | [町の中心と移動先](../town-land/#町の中心移動先を決める) |
 | `/town forsale`・`notforsale`・`buytown`・`merge`・`delete`・`reclaim` | [町の売買・合併・削除・復興](../town-land/) |
 | `/town add`・`invite`・`kick`・`purge` | [住民と招待の管理](../town-management/) |
@@ -102,11 +102,12 @@ sidebar:
 
 ## 収録範囲と出典
 
-**基準：Towny 0.103.2.0 / 2026年10月15日確認**
+**基準：Towny 0.103.2.0 / 本番設定の確認：2026年11月8日**
 
 一般プレイヤー、土地所有者、町長・町の役職、国王・国家の役職に関係するTowny本体のコマンドを収録しています。
 権限設定の全組み合わせや`on/off`は、共通の入力形式としてまとめています。
-サーバー固有の設定値と、未確認の追加機能は断定していません。
+日ノ本鯖の料金・土地・移動条件は[現在の設定](../server-settings/)にまとめています。
+無効な土地の奪取取得・追加枠購入は、利用コマンドの一覧から外しています。
 
 - [公式の安定版リリース](https://github.com/TownyAdvanced/Towny/releases/tag/0.103.2.0)
 - [基準版のコマンド実装](https://github.com/TownyAdvanced/Towny/tree/db92beace5fc73a14a3484facbdcbe945f6c4691/Towny/src/main/java/com/palmergames/bukkit/towny/command) — TownCommand、NationCommand、ResidentCommand、PlotCommand、TownyCommand、InviteCommand、確認コマンドを照合
@@ -116,7 +117,7 @@ sidebar:
 - [公式コマンドWiki](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) — 併読用。基準版と異なる古い表記は、このガイドでは実装に合わせています
 
 `/townyadmin`・`/townyworld`、監視や管理回避のモード、コンソール専用操作は対象外です。
-TownyChatの一般プレイヤー向け操作は[チャットのガイド](../../town/chat/)に分けています。
+TownyChatの一般プレイヤー向け操作は[チャットのガイド](../../life/chat/)に分けています。
 戦争・資源・課税などを追加する別プラグインのコマンドは、導入が確認できたものから別途扱います。
 
 Towny更新時は`/towny version`とリリースの版を照合し、変更されたコマンドの書式・費用・対象範囲を確認してから記事を更新します
