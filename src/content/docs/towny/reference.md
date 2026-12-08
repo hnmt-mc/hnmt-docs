@@ -16,7 +16,7 @@ sidebar:
 | `/town`・`list`・`here`・`online`・`reslist`・`ranklist` | [町を探す・住民情報](../residents/) |
 | `/town join`・`/town leave` | [町への参加・脱退](../residents/) |
 | `/invite list`・`accept`・`deny`、`/accept`・`/deny` | [招待への返事](../residents/#町を探して参加する) |
-| `/town spawn`・`outpost`、`/resident spawn` | [拠点への移動](../residents/#町や自分の拠点へ移動する) |
+| `/town spawn`・`outpost`（日ノ本鯖では使えません）、`/resident spawn` | [拠点への移動](../residents/#町や自分の拠点へ移動する) |
 | `/resident`・`list`・`tax`・`plotlist`・`outlawlist`・`set about` | [住民情報とプロフィール](../residents/) |
 | `/resident friend add`・`remove`・`list`・`clear` | [フレンドの登録](../residents/#フレンドを登録する) |
 | `/plot claim`・`unclaim`・`forsale`・`notforsale` | [土地の購入と売却](../plots/) |
@@ -28,7 +28,7 @@ sidebar:
 | `/towny map`・`prices`・`time`・`top`・`tree`・`universe`・`version` | [全体情報とランキング](../information/) |
 | `/towny switches`・`itemuse`・`allowedblocks`・`wildsblocks`・`plotclearblocks` | [対象のブロック・アイテム](../information/#サーバー全体の情報を見る) |
 | `/resident jail` | [投獄と保釈](../jails/) |
-| `/nation`・`list`・`online`・`townlist`・`ranklist`・`allylist`・`enemylist`・`spawn`・`townoutposts` | [国家の情報と移動](../nations/) |
+| `/nation`・`list`・`online`・`townlist`・`ranklist`・`allylist`・`enemylist`・`spawn`・`townoutposts`（日ノ本鯖では使えません） | [国家の情報と移動](../nations/) |
 | `/town deposit`・`/nation deposit` | [銀行への入金](../economy/#入金と出金) |
 
 ## 町長・町の役職向け
@@ -37,7 +37,7 @@ sidebar:
 | --- | --- |
 | `/town new`・`create` | [町をつくる](../town-land/#町をつくる) |
 | `/town claim`・`unclaim`・`cede plot` | [領土の取得と解除](../town-land/) |
-| `/town set homeblock`・`spawn`・`outpost`・`spawncost` | [町の中心と移動先](../town-land/#町の中心移動先を決める) |
+| `/town set homeblock`・`spawn`・`outpost`（日ノ本鯖では使えません）・`spawncost` | [町の中心と移動先](../town-land/#町の中心移動先を決める) |
 | `/town forsale`・`notforsale`・`buytown`・`merge`・`delete`・`reclaim` | [町の売買・合併・削除・復興](../town-land/) |
 | `/town add`・`invite`・`kick`・`purge` | [住民と招待の管理](../town-management/) |
 | `/town rank add`・`remove` | [ランク・役職](../ranks/) |
