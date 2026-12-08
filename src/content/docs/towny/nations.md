@@ -22,13 +22,9 @@ sidebar:
 | `/nation allylist [国家名]` | 同盟国を見る |
 | `/nation enemylist [国家名]` | 敵対国を見る |
 | `/nation spawn [国家名]` | 国家スポーンへ移動する。公開状態・所属・権限・料金などの条件あり |
-| `/nation townoutposts` | 前哨地移動の入力例を確認する。移動するには町名と番号が必要 |
-| `/nation townoutposts listall` | 国家内の前哨地をまとめて一覧表示する |
-| `/nation townoutposts 町名 list` | 指定した町の前哨地を一覧で見る |
-| `/nation townoutposts 町名 番号` | 指定した町の前哨地へ移動する。利用条件あり |
+| `/nation townoutposts` | 町の前哨地を見る・移動するコマンド。日ノ本鯖では前哨地を使えません |
 
 `/nation`は`/n`・`/nat`にも省略できます。
-`townoutposts`は`outpost`とも書けます。
 国家へ所属しても、ほかの町の土地で自由に建築できるとは限りません。
 
 ## 町長向け：国家に参加する・抜ける
