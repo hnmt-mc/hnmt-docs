@@ -48,5 +48,7 @@ GitHub PagesのプロジェクトURLを直接開く用途ではありません
 lockfileでバージョンを固定します
 `postcss-selector-parser` はGHSA-rj75-hqrm-r3gfへの対処として7.1.6に固定しています
 依存元が対応した際は、overrideの削除とビルドを確認してください
+`css-what` はGHSA-4x64-245j-54h4、GHSA-2xp8-p559-r942、GHSA-9j36-46c5-8qffへの対処として8.1.0に固定しています
+`svgo` と `css-select` が `css-what` の8系に対応したら、overrideを削除してください
 
 - [StarlightのMarkdown](https://starlight.astro.build/guides/authoring-content/)
