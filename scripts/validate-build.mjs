@@ -14,9 +14,14 @@ async function walk(dir) {
     else if (entry.name.endsWith('.html')) {
       const document = parse(await readFile(path, 'utf8'));
       const nodes = [];
-      function visit(node) {
+      function visit(node, inArticle = false) {
+        const classes = node.attrs?.find(attr => attr.name === 'class')?.value.split(/\s+/);
+        inArticle ||= classes?.includes('sl-markdown-content') ?? false;
+        if (inArticle && node.nodeName === '#text' && /\*{2,}/.test(node.value)) {
+          errors.push(`${relative(root, path)}: Markdown emphasis marker in rendered text: ${node.value.trim().slice(0, 120)}`);
+        }
         if (node.tagName) nodes.push({ tag: node.tagName, attrs: Object.fromEntries((node.attrs || []).map(a => [a.name, a.value])) });
-        for (const child of node.childNodes || []) visit(child);
+        for (const child of node.childNodes || []) visit(child, inArticle && !['code', 'pre', 'script', 'style'].includes(node.tagName));
       }
       visit(document);
       pages.set(path, { nodes, ids: new Set(nodes.map(n => n.attrs.id).filter(Boolean)) });
@@ -73,4 +78,4 @@ for (const [file, { nodes }] of pages) {
 }
 if (errors.length) {
   console.error(errors.join('\n')); process.exitCode = 1;
-} else console.log(`Validated ${pages.size} pages: internal links, anchors, assets, language, headings and image alternatives (${base})`);
+} else console.log(`Validated ${pages.size} pages: internal links, anchors, assets, language, headings, image alternatives and Markdown emphasis (${base})`);
