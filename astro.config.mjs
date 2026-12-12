@@ -23,6 +23,11 @@ export default defineConfig({
           href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap',
         },
       },
+      {
+        tag: 'script',
+        content:
+          "try{var s=localStorage.getItem('hnmt-docs-font-size');if(s==='small'||s==='medium'||s==='large'||s==='xlarge'){document.documentElement.dataset.fontSize=s;}}catch(e){}",
+      },
     ],
     editLink: { baseUrl: 'https://github.com/hnmt-mc/hnmt-docs/edit/main/' },
     social: [
