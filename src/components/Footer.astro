@@ -1,0 +1,114 @@
+---
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import Pagination from 'virtual:starlight/components/Pagination';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<footer class="sl-flex docs-footer">
+  <div class="docs-footer__brand">
+    <a class="docs-footer__site" href="https://hnmt.jp/">
+      <img src={`${base}assets/hinomoto.png`} alt="" width="36" height="36" loading="lazy" />
+      <span>
+        <strong>日ノ本鯖</strong>
+        <small>HINOMOTO SERVER</small>
+      </span>
+    </a>
+    <p>暮らし・町づくり・取引を案内する公式ガイド。</p>
+    <nav class="docs-footer__links" aria-label="関連リンク">
+      <a href="https://hnmt.jp/">本サイト</a>
+      <a href="https://discord.gg/7m248UfqU">Discord</a>
+      <a href="https://github.com/hnmt-mc/hnmt-docs">GitHub</a>
+    </nav>
+  </div>
+  <div class="meta sl-flex">
+    <EditLink />
+    <LastUpdated />
+  </div>
+  <Pagination />
+</footer>
+
+<style>
+  .docs-footer {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .docs-footer__brand {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .docs-footer__site {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    text-decoration: none;
+  }
+
+  .docs-footer__site img {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--sl-color-hairline);
+  }
+
+  .docs-footer__site span {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .docs-footer__site strong {
+    color: var(--sl-color-white);
+    font-family: var(--sl-font);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .docs-footer__site small {
+    color: var(--sl-color-gray-3);
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+  }
+
+  .docs-footer__brand > p {
+    color: var(--sl-color-gray-3);
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+
+  .docs-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+
+  .docs-footer__links a {
+    color: var(--sl-color-gray-2);
+    font-size: 0.72rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    padding-bottom: 0.15rem;
+  }
+
+  .docs-footer__links a:hover {
+    color: var(--sl-color-text-accent);
+    border-bottom-color: var(--sl-color-text-accent);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 3rem;
+    margin-top: 1.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+</style>

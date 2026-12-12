@@ -1,6 +1,18 @@
 ---
 title: 📖 暮らしの手引き
 description: 日ノ本鯖での最初の一歩から、町やお店の使い方まで案内します
+template: splash
+hero:
+  title: 暮らしの手引き
+  tagline: 日ノ本鯖での最初の一歩から、町・お店・暮らしまで。迷ったら、ここから。
+  actions:
+    - text: 最初の一歩
+      link: start/first-steps/
+      icon: right-arrow
+    - text: Discordに参加
+      link: https://discord.gg/7m248UfqU
+      icon: external
+      variant: secondary
 ---
 
 日ノ本鯖へようこそ！
