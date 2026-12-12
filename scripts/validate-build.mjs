@@ -58,6 +58,8 @@ for (const [file, { nodes }] of pages) {
         errors.push(`${path}: unsafe URL ${value}`); continue;
       }
       if (url.origin !== pageUrl.origin) continue;
+      // メインサイト (https://hnmt.jp/) へのリンクは /docs/ の外でも許可する
+      if (url.pathname === '/' && !url.search && !url.hash) continue;
       if (!url.pathname.startsWith(base)) { errors.push(`${path}: link outside base ${value}`); continue; }
       let target = resolve(root, '.' + decodeURIComponent(url.pathname.slice(base.length - 1)));
       if (target !== root && !target.startsWith(root + '/')) { errors.push(`${path}: invalid path ${value}`); continue; }

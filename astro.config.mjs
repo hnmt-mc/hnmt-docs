@@ -13,8 +13,28 @@ export default defineConfig({
     defaultLocale: 'root',
     locales: { root: { label: '日本語', lang: 'ja' } },
     logo: { src: './public/assets/hinomoto.png', alt: '日ノ本鯖' },
+    head: [
+      { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
+      { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },
+      {
+        tag: 'link',
+        attrs: {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap',
+        },
+      },
+      {
+        tag: 'script',
+        content:
+          "try{var s=localStorage.getItem('hnmt-docs-font-size');if(s==='small'||s==='medium'||s==='large'||s==='xlarge'){document.documentElement.dataset.fontSize=s;}}catch(e){}",
+      },
+    ],
     editLink: { baseUrl: 'https://github.com/hnmt-mc/hnmt-docs/edit/main/' },
-    social: [{ icon: 'github', label: 'GitHubでガイドを編集', href: 'https://github.com/hnmt-mc/hnmt-docs' }],
+    social: [
+      { icon: 'github', label: 'GitHubでガイドを編集', href: 'https://github.com/hnmt-mc/hnmt-docs' },
+      { icon: 'discord', label: 'Discord', href: 'https://discord.gg/7m248UfqU' },
+    ],
+    components: { Footer: './src/components/Footer.astro' },
     customCss: ['./src/styles/theme.css'],
     sidebar: [
       { label: '📖 ガイドの入口', slug: '' },
@@ -27,6 +47,13 @@ export default defineConfig({
       { label: '⚔️ 戦争', items: [{ autogenerate: { directory: 'war' } }] },
       { label: 'QuickShopの使い方', items: [{ autogenerate: { directory: 'quickshop' } }] },
       { label: '✍️ ガイドの編集', slug: 'contributing' },
+      {
+        label: 'リンク',
+        items: [
+          { label: '🌐 日ノ本鯖 本サイト', link: 'https://hnmt.jp/' },
+          { label: '💬 Discord', link: 'https://discord.gg/7m248UfqU' },
+        ],
+      },
     ],
   })],
 });
