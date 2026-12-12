@@ -28,6 +28,11 @@ export default defineConfig({
         content:
           "try{var s=localStorage.getItem('hnmt-docs-font-size');if(s==='small'||s==='medium'||s==='large'||s==='xlarge'){document.documentElement.dataset.fontSize=s;}}catch(e){}",
       },
+      {
+        tag: 'script',
+        content:
+          "try{if(!localStorage.getItem('starlight-theme')){localStorage.setItem('starlight-theme','light');document.documentElement.dataset.theme='light';}}catch(e){}",
+      },
     ],
     editLink: { baseUrl: 'https://github.com/hnmt-mc/hnmt-docs/edit/main/' },
     social: [
