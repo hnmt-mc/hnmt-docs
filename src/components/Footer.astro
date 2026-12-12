@@ -7,6 +7,18 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <footer class="sl-flex docs-footer">
+  <div class="docs-join">
+    <div class="docs-join__copy">
+      <span>JOIN THE ISLANDS</span>
+      <strong>桜の下で、国をつくろう。</strong>
+      <small>Discordに参加して、最初の一歩を。ガイドはいつでもここにあります。</small>
+    </div>
+    <a class="docs-join__cta" href="https://discord.gg/Dbs8zzzQak" target="_blank" rel="noopener noreferrer">
+      Discordで参加する
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
   <div class="docs-footer__brand">
     <a class="docs-footer__site" href="https://hnmt.jp/">
       <img src={`${base}assets/hinomoto.png`} alt="" width="36" height="36" loading="lazy" />
@@ -79,12 +91,83 @@ const base = import.meta.env.BASE_URL;
     gap: 1.5rem;
   }
 
+  .docs-join {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin-top: 3rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid rgba(166, 58, 88, 0.12);
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 92% 0%, rgba(255, 255, 255, 0.5), transparent 14rem),
+      linear-gradient(135deg, #fbe3ea, #f6c9d7 58%, #f3b4ca);
+    box-shadow: 0 1.2rem 3rem rgba(120, 68, 58, 0.12);
+  }
+
+  .docs-join__copy {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .docs-join__copy span {
+    color: #a63a58;
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .docs-join__copy strong {
+    color: #3a1f2a;
+    font-family: var(--hn-serif);
+    font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .docs-join__copy small {
+    color: #6f4a58;
+    font-size: 0.7rem;
+    line-height: 1.7;
+  }
+
+  .docs-join__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: 999px;
+    background: #3a1f2a;
+    color: #fff6f8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+
+  .docs-join__cta:hover {
+    background: #5a2e40;
+    transform: translateY(-1px);
+  }
+
   .docs-footer__brand {
     display: grid;
     gap: 0.8rem;
-    margin-top: 3rem;
+    margin-top: 1.5rem;
     padding-top: 1.6rem;
     border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  @media (max-width: 42rem) {
+    .docs-join {
+      grid-template-columns: 1fr;
+    }
+
+    .docs-join__cta {
+      justify-content: center;
+    }
   }
 
   .docs-footer__site {

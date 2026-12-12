@@ -16,6 +16,9 @@
   --hn-gold-soft: #e8c98e;
   --hn-red: #b23a2f;
   --hn-red-bright: #d35648;
+  --hn-sakura: #e79ab5;
+  --hn-sakura-soft: #f7c6d8;
+  --hn-lantern: #f0c77e;
   --hn-serif: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --hn-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   --hn-mono: "Cascadia Code", Consolas, "SFMono-Regular", monospace;
@@ -31,11 +34,11 @@
   --sl-color-bg-inline-code: var(--hn-ink-soft);
   --sl-color-bg-code: #0a0d16;
   --sl-color-text: var(--hn-paper);
-  --sl-color-text-accent: var(--hn-gold-soft);
+  --sl-color-text-accent: var(--hn-sakura-soft);
   --sl-color-text-invert: var(--hn-ink);
-  --sl-color-accent-low: #2a2112;
-  --sl-color-accent: var(--hn-gold);
-  --sl-color-accent-high: var(--hn-gold-soft);
+  --sl-color-accent-low: #321b29;
+  --sl-color-accent: var(--hn-sakura);
+  --sl-color-accent-high: var(--hn-sakura-soft);
   --sl-color-white: var(--hn-paper);
   --sl-color-black: var(--hn-ink);
   --sl-color-gray-1: #e6e0ea;
@@ -57,38 +60,41 @@
 }
 
 :root[data-theme="light"] {
-  --hn-paper: #2b2521;
-  --hn-paper-soft: #514840;
-  --hn-muted: #82766a;
-  --hn-line: rgba(43, 37, 33, 0.14);
-  --hn-line-strong: rgba(43, 37, 33, 0.28);
-  --hn-gold: #a8792f;
-  --hn-gold-soft: #8a5f1c;
-  --hn-red: #a8372c;
-  --hn-red-bright: #c34537;
-  --sl-color-bg: #f7f1e8;
-  --sl-color-bg-nav: #fffaf3;
-  --sl-color-bg-sidebar: #efe7db;
-  --sl-color-bg-inline-code: #efe7db;
-  --sl-color-bg-code: #fffaf3;
-  --sl-color-text: #2b2521;
-  --sl-color-text-accent: #8a5f1c;
-  --sl-color-text-invert: #f7f1e8;
-  --sl-color-accent-low: #f3e4be;
-  --sl-color-accent: #a8792f;
-  --sl-color-accent-high: #8a5f1c;
-  --sl-color-white: #2b2521;
-  --sl-color-black: #fffaf3;
-  --sl-color-gray-1: #36302b;
-  --sl-color-gray-2: #514840;
-  --sl-color-gray-3: #82766a;
-  --sl-color-gray-4: #b3a89a;
-  --sl-color-gray-5: #e3d8c9;
-  --sl-color-gray-6: #efe7db;
-  --sl-color-gray-7: #f7f1e8;
-  --sl-color-hairline: rgba(43, 37, 33, 0.14);
-  --sl-color-hairline-light: rgba(43, 37, 33, 0.2);
-  --sl-color-hairline-shade: rgba(43, 37, 33, 0.16);
+  --hn-paper: #23263a;
+  --hn-paper-soft: #4d4a5c;
+  --hn-muted: #8a7f8e;
+  --hn-line: rgba(35, 38, 58, 0.1);
+  --hn-line-strong: rgba(35, 38, 58, 0.2);
+  --hn-gold: #b07a2e;
+  --hn-gold-soft: #8a5a17;
+  --hn-red: #a63a58;
+  --hn-red-bright: #c25572;
+  --hn-sakura: #d9557b;
+  --hn-sakura-soft: #a63a58;
+  --hn-lantern: #b07a2e;
+  --sl-color-bg: #fbf4ea;
+  --sl-color-bg-nav: #fffaf2;
+  --sl-color-bg-sidebar: #f8ecdf;
+  --sl-color-bg-inline-code: #f6e8dd;
+  --sl-color-bg-code: #fffaf2;
+  --sl-color-text: #23263a;
+  --sl-color-text-accent: #a63a58;
+  --sl-color-text-invert: #fffaf2;
+  --sl-color-accent-low: #fbe3ea;
+  --sl-color-accent: #d9557b;
+  --sl-color-accent-high: #a63a58;
+  --sl-color-white: #23263a;
+  --sl-color-black: #fffaf2;
+  --sl-color-gray-1: #36323f;
+  --sl-color-gray-2: #4d4a5c;
+  --sl-color-gray-3: #8a7f8e;
+  --sl-color-gray-4: #b7abbc;
+  --sl-color-gray-5: #ead9cd;
+  --sl-color-gray-6: #f6e8dd;
+  --sl-color-gray-7: #fbf4ea;
+  --sl-color-hairline: rgba(35, 38, 58, 0.1);
+  --sl-color-hairline-light: rgba(35, 38, 58, 0.16);
+  --sl-color-hairline-shade: rgba(35, 38, 58, 0.12);
 }
 
 /* テーマ側の :root[data-theme] (0,2,0) に勝つよう特異性を上げる */
@@ -111,7 +117,7 @@ html:root[data-font-size="xlarge"] {
 body {
   overflow-x: clip;
   background:
-    radial-gradient(circle at 88% -8%, rgba(178, 58, 47, 0.13), transparent 34rem),
+    radial-gradient(circle at 88% -8%, rgba(231, 154, 181, 0.16), transparent 36rem),
     radial-gradient(circle at -5% 18%, rgba(201, 163, 91, 0.08), transparent 30rem),
     var(--sl-color-bg);
   background-attachment: fixed;
@@ -123,8 +129,9 @@ html {
 
 :root[data-theme="light"] body {
   background:
-    radial-gradient(circle at 88% -8%, rgba(168, 55, 44, 0.08), transparent 34rem),
-    radial-gradient(circle at -5% 18%, rgba(168, 121, 47, 0.08), transparent 30rem),
+    radial-gradient(circle at 88% -8%, rgba(233, 154, 181, 0.24), transparent 38rem),
+    radial-gradient(circle at -5% 18%, rgba(240, 205, 145, 0.18), transparent 32rem),
+    radial-gradient(circle at 70% 96%, rgba(217, 85, 123, 0.06), transparent 34rem),
     var(--sl-color-bg);
 }
 
@@ -476,16 +483,18 @@ html[data-has-hero] .hero::after {
   transform: translateX(-50%);
   border-bottom: 1px solid var(--sl-color-hairline);
   background:
-    radial-gradient(circle at 82% 20%, rgba(178, 58, 47, 0.16), transparent 27rem),
-    radial-gradient(circle at 10% 90%, rgba(201, 163, 91, 0.08), transparent 24rem);
+    linear-gradient(90deg, rgba(7, 10, 19, 0.96) 0%, rgba(7, 10, 19, 0.78) 38%, rgba(7, 10, 19, 0.18) 72%, rgba(7, 10, 19, 0.04) 100%),
+    linear-gradient(0deg, rgba(7, 10, 19, 0.92) 0%, transparent 42%),
+    url('/docs/assets/guide-spring.jpg') center 58% / cover no-repeat;
   content: "";
   pointer-events: none;
 }
 
 html[data-theme="light"][data-has-hero] .hero::after {
   background:
-    radial-gradient(circle at 82% 20%, rgba(168, 55, 44, 0.09), transparent 27rem),
-    radial-gradient(circle at 10% 90%, rgba(168, 121, 47, 0.09), transparent 24rem);
+    linear-gradient(90deg, rgba(251, 244, 234, 0.98) 0%, rgba(251, 244, 234, 0.9) 36%, rgba(251, 244, 234, 0.22) 70%, rgba(251, 244, 234, 0.05) 100%),
+    linear-gradient(0deg, rgba(251, 244, 234, 0.96) 0%, transparent 44%),
+    url('/docs/assets/guide-spring.jpg') center 58% / cover no-repeat;
 }
 
 html[data-has-hero] .hero::before {
@@ -683,3 +692,149 @@ html[data-has-hero] .sl-markdown-content .sl-heading-wrapper + ul > li a:hover {
     font-size: calc(2.4rem * var(--docs-text-scale));
   }
 }
+
+/* ============================================================
+   春の案内書 — 角丸・写真・やわらかい面
+   ============================================================ */
+html[data-has-hero] .hero h1 {
+  max-width: 15em;
+  font-size: calc(clamp(2.8rem, 5.6vw, 4.6rem) * var(--docs-text-scale));
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+html[data-has-hero] .hero .tagline {
+  max-width: 38rem;
+  font-size: calc(0.98rem * var(--docs-text-scale));
+  line-height: 2;
+}
+
+html[data-has-hero] .sl-markdown-content .sl-heading-wrapper + ul > li {
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+html[data-theme="light"][data-has-hero] .sl-markdown-content .sl-heading-wrapper + ul > li {
+  border-color: rgba(35, 38, 58, 0.09);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0.9rem 2.2rem rgba(120, 68, 58, 0.06);
+}
+
+html[data-theme="light"][data-has-hero] .sl-markdown-content .sl-heading-wrapper + ul > li:hover {
+  border-color: rgba(217, 85, 123, 0.28);
+  background: #fffdf8;
+  box-shadow: 0 1.3rem 2.8rem rgba(120, 68, 58, 0.12);
+}
+
+.sl-link-card,
+.starlight-aside,
+.sl-markdown-content pre,
+.sl-markdown-content table,
+.pagination-links a,
+.pagefind-ui__result,
+.sl-markdown-content img {
+  border-radius: 14px;
+}
+
+html[data-theme="light"] .sl-link-card {
+  border-color: rgba(35, 38, 58, 0.09);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 0.8rem 2rem rgba(120, 68, 58, 0.05);
+}
+
+html[data-theme="light"] .sl-link-card:hover {
+  border-color: rgba(217, 85, 123, 0.28);
+  background: #fffdf8;
+}
+
+html[data-theme="light"] .pagination-links a {
+  border-color: rgba(35, 38, 58, 0.1);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+html[data-theme="light"] .pagination-links a:hover {
+  border-color: rgba(217, 85, 123, 0.3);
+  background: #fffdf8;
+}
+
+html[data-theme="light"] .sidebar a[aria-current="page"],
+html[data-theme="light"] .sidebar-pane a[aria-current="page"],
+html[data-theme="light"] #starlight__sidebar a[aria-current="page"] {
+  border-left-color: transparent;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(233, 154, 181, 0.3), rgba(233, 154, 181, 0.08));
+  color: #a63a58;
+}
+
+html[data-theme="light"] .sidebar a:hover,
+html[data-theme="light"] .sidebar-pane a:hover,
+html[data-theme="light"] #starlight__sidebar a:hover {
+  border-radius: 10px;
+  background: rgba(233, 154, 181, 0.14);
+}
+
+html[data-theme="light"] .right-sidebar a[aria-current="true"] {
+  border-left-color: #d9557b;
+  color: #a63a58;
+}
+
+html[data-theme="light"] .header {
+  background: rgba(251, 244, 234, 0.9);
+  box-shadow: 0 0.5rem 1.8rem rgba(120, 68, 58, 0.05);
+  backdrop-filter: blur(18px);
+}
+
+html[data-theme="light"] site-search > button,
+html[data-theme="light"] button[data-open-modal] {
+  border-color: rgba(35, 38, 58, 0.12) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.68) !important;
+}
+
+html[data-theme="light"] .pagefind-ui__search-input {
+  border-radius: 999px !important;
+  background: #fffaf2 !important;
+}
+
+html[data-theme="light"] .sl-markdown-content blockquote {
+  border-left-color: #d9557b;
+  border-radius: 12px;
+  background: rgba(233, 154, 181, 0.12);
+}
+
+html[data-theme="light"] .sl-markdown-content th {
+  background: rgba(233, 154, 181, 0.16);
+  color: #a63a58;
+}
+
+html[data-theme="light"] .sl-markdown-content :not(pre) > code {
+  border-color: rgba(35, 38, 58, 0.1);
+  border-radius: 6px;
+  background: #f7e9de;
+  color: #a63a58;
+}
+
+html[data-theme="light"] .starlight-aside {
+  border-color: rgba(35, 38, 58, 0.1);
+  border-left-color: #d9557b;
+  border-radius: 14px;
+  background: rgba(233, 154, 181, 0.1);
+}
+
+html[data-theme="light"] .starlight-aside__title {
+  color: #a63a58;
+}
+
+@media (max-width: 49.99rem) {
+  html[data-has-hero] .hero h1 {
+    font-size: calc(2.05rem * var(--docs-text-scale));
+    line-height: 1.14;
+  }
+
+  html[data-has-hero] .hero .tagline {
+    font-size: calc(0.9rem * var(--docs-text-scale));
+    line-height: 1.9;
+  }
+}
+
