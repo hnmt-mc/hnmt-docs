@@ -24,7 +24,7 @@ sidebar:
 | `jail` | 牢屋の区画と移動先を設定する。[牢屋の説明](../jails/)を確認 |
 | `farm` | 農業向けの区画。対象ブロック・操作は設定による |
 | `bank` | 銀行利用を制限する設定で使う区画。経済・銀行の設定が必要 |
-| `outpost` | 前哨地の扱いを設定する。新しい荒野を取得するなら`/town claim outpost`を使う |
+| `outpost` | 前哨地向けの区画。日ノ本鯖では前哨地を使えません |
 
 `shop`にしてもQuickShopのお店が自動でできるわけではありません。
 チェストショップの作成は[お店のガイド](../../quickshop/shops/)を参照してください。
@@ -33,7 +33,7 @@ sidebar:
 | コマンド | できること |
 | --- | --- |
 | `/plot set name 名前` | 区画に名前を付ける |
-| `/plot set outpost spawn` | 前哨地のスポーンを現在地に置くための指定 |
+| `/plot set outpost spawn` | 前哨地のスポーンを置くコマンド。日ノ本鯖では使えません |
 | `/plot set minjoindays 日数` | 土地を買う住民の、町への最低所属日数を指定する |
 | `/plot set maxjoindays 日数` | 土地を買う住民の、町への最大所属日数を指定する |
 | `/plot set minjoindays clear` | 最低日数の条件を外す |
