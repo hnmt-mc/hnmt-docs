@@ -32,7 +32,7 @@ export default defineConfig({
     editLink: { baseUrl: 'https://github.com/hnmt-mc/hnmt-docs/edit/main/' },
     social: [
       { icon: 'github', label: 'GitHubでガイドを編集', href: 'https://github.com/hnmt-mc/hnmt-docs' },
-      { icon: 'discord', label: 'Discord', href: 'https://discord.gg/7m248UfqU' },
+      { icon: 'discord', label: 'Discord', href: 'https://discord.gg/Dbs8zzzQak' },
     ],
     components: { Footer: './src/components/Footer.astro' },
     customCss: ['./src/styles/theme.css'],
@@ -51,7 +51,7 @@ export default defineConfig({
         label: 'リンク',
         items: [
           { label: '🌐 日ノ本鯖 本サイト', link: 'https://hnmt.jp/' },
-          { label: '💬 Discord', link: 'https://discord.gg/7m248UfqU' },
+          { label: '💬 Discord', link: 'https://discord.gg/Dbs8zzzQak' },
         ],
       },
     ],

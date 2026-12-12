@@ -10,7 +10,7 @@ hero:
       link: start/first-steps/
       icon: right-arrow
     - text: Discordに参加
-      link: https://discord.gg/7m248UfqU
+      link: https://discord.gg/Dbs8zzzQak
       icon: external
       variant: secondary
 ---
