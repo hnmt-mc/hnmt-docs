@@ -51,7 +51,7 @@
   --sl-text-h1: 2.4rem;
   --sl-text-h2: 1.6rem;
   --sl-text-h3: 1.12rem;
-  --sl-content-width: 48rem;
+  --sl-content-width: 72rem;
   --sl-sidebar-width: 18rem;
 }
 
@@ -91,11 +91,16 @@
 }
 
 body {
+  overflow-x: clip;
   background:
     radial-gradient(circle at 88% -8%, rgba(178, 58, 47, 0.13), transparent 34rem),
     radial-gradient(circle at -5% 18%, rgba(201, 163, 91, 0.08), transparent 30rem),
     var(--sl-color-bg);
   background-attachment: fixed;
+}
+
+html {
+  overflow-x: clip;
 }
 
 :root[data-theme="light"] body {
@@ -437,20 +442,40 @@ button[data-open-modal]:hover {
 /* ------------------------------------------------------------ hero */
 html[data-has-hero] .hero {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
   padding-block: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 4vw, 3.5rem);
+  background: transparent;
+}
+
+html[data-has-hero] .hero::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 0;
+  width: 100vw;
+  transform: translateX(-50%);
   border-bottom: 1px solid var(--sl-color-hairline);
   background:
-    radial-gradient(circle at 82% 20%, rgba(178, 58, 47, 0.16), transparent 25rem),
-    radial-gradient(circle at 10% 90%, rgba(201, 163, 91, 0.08), transparent 22rem);
+    radial-gradient(circle at 82% 20%, rgba(178, 58, 47, 0.16), transparent 27rem),
+    radial-gradient(circle at 10% 90%, rgba(201, 163, 91, 0.08), transparent 24rem);
+  content: "";
+  pointer-events: none;
+}
+
+html[data-theme="light"][data-has-hero] .hero::after {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(168, 55, 44, 0.09), transparent 27rem),
+    radial-gradient(circle at 10% 90%, rgba(168, 121, 47, 0.09), transparent 24rem);
 }
 
 html[data-has-hero] .hero::before {
   position: absolute;
   top: -35%;
-  right: -6%;
-  width: min(46vw, 34rem);
+  right: 2%;
+  z-index: 1;
+  width: min(44vw, 32rem);
   aspect-ratio: 1;
   border: 1px solid rgba(201, 163, 91, 0.14);
   border-radius: 50%;
@@ -460,7 +485,7 @@ html[data-has-hero] .hero::before {
 
 html[data-has-hero] .hero .stack {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   gap: 1.5rem;
 }
