@@ -19,13 +19,13 @@ Paper 1.21.11 / Towny で動きます。SiegeWar は使いません。
 <div class="war-footage">
   <figure>
     <video controls muted loop playsinline preload="metadata" poster="../assets/war-cinematic.jpg">
-      <source src="https://hnmt.jp/media/war-cinematic.mp4" type="video/mp4" />
+      <source src="https://hnmt.jp/assets/video/war-cinematic.mp4" type="video/mp4" />
     </video>
     <figcaption>夜の島に伸びるビーコンの光 — 戦争地域のようす</figcaption>
   </figure>
   <figure>
     <video controls muted loop playsinline preload="metadata" poster="../assets/war-combat.jpg">
-      <source src="https://hnmt.jp/media/war-combat.mp4" type="video/mp4" />
+      <source src="https://hnmt.jp/assets/video/war-combat.mp4" type="video/mp4" />
     </video>
     <figcaption>包囲戦のようす — ビーコンのまわりに兵士が集まる</figcaption>
   </figure>
