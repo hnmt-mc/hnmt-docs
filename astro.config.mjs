@@ -12,7 +12,6 @@ export default defineConfig({
     description: '日ノ本鯖の暮らし・町づくり・取引を案内するガイド',
     defaultLocale: 'root',
     locales: { root: { label: '日本語', lang: 'ja' } },
-    logo: { src: './public/assets/hinomoto.png', alt: '日ノ本鯖' },
     head: [
       { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
       { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },
@@ -20,7 +19,7 @@ export default defineConfig({
         tag: 'link',
         attrs: {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap',
         },
       },
       {
@@ -39,8 +38,8 @@ export default defineConfig({
       { icon: 'github', label: 'GitHubでガイドを編集', href: 'https://github.com/hnmt-mc/hnmt-docs' },
       { icon: 'discord', label: 'Discord', href: 'https://discord.gg/Dbs8zzzQak' },
     ],
-    components: { Footer: './src/components/Footer.astro' },
-    customCss: ['./src/styles/theme.css'],
+    components: { Head: './src/components/Head.astro', PageTitle: './src/components/PageTitle.astro', Footer: './src/components/Footer.astro' },
+    customCss: ['./src/styles/theme.css', './src/styles/override.css'],
     sidebar: [
       { label: '📖 ガイドの入口', slug: '' },
       { label: 'はじめに', items: [{ autogenerate: { directory: 'start' } }] },

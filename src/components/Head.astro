@@ -1,0 +1,38 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+
+const route = Astro.locals.starlightRoute as unknown as { entry?: { id?: string } };
+const rawId = String(route.entry?.id ?? '');
+const id = rawId.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '') || 'index';
+
+function pickImage(pageId: string): { file: string; alt: string } {
+  if (pageId === 'index') return { file: 'harbor.jpg', alt: '夕暮れの港と街並み — 日ノ本鯖' };
+  if (pageId.startsWith('start/')) return { file: 'harbor.jpg', alt: '夕暮れの港と街並み — 日ノ本鯖' };
+  if (pageId.startsWith('rules/')) return { file: 'rules.jpg', alt: 'ルール — 日ノ本鯖' };
+  if (pageId.startsWith('war/')) return { file: 'war.jpg', alt: '戦争 — 日ノ本鯖' };
+  if (pageId.startsWith('brewing/')) return { file: 'brewing.jpg', alt: '醸造 — 日ノ本鯖' };
+  if (/^fishing\/(cooking|kome|rice|food|zukan)/.test(pageId)) {
+    return { file: 'cooking.jpg', alt: '料理・米作り — 日ノ本鯖' };
+  }
+  if (pageId.startsWith('fishing/')) return { file: 'pier.jpg', alt: '朝の桟橋で釣りをするプレイヤー — 日ノ本鯖' };
+  if (pageId.startsWith('towny/')) return { file: 'harbor-town.jpg', alt: '港町を見下ろす夕暮れの風景 — 日ノ本鯖' };
+  if (pageId.startsWith('quickshop/')) return { file: 'player.jpg', alt: '店先に立つプレイヤー — 日ノ本鯖' };
+  if (pageId.startsWith('life/')) return { file: 'interior.jpg', alt: '家の中でくつろぐ猫と桜 — 日ノ本鯖' };
+  if (pageId.startsWith('contributing')) return { file: 'guide-edit.jpg', alt: 'ガイド編集 — 日ノ本鯖' };
+  return { file: 'harbor.jpg', alt: '夕暮れの港と街並み — 日ノ本鯖' };
+}
+
+const image = pickImage(id);
+const imageUrl = `https://hnmt.jp/assets/og/${image.file}`;
+---
+
+<DefaultHead />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:secure_url" content={imageUrl} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={image.alt} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={image.alt} />
+<meta name="theme-color" content="#111317" />

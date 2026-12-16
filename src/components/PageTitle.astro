@@ -1,0 +1,34 @@
+---
+const route = Astro.locals.starlightRoute as unknown as {
+  entry?: { id?: string; data?: { title?: string; description?: string } };
+};
+const entry = route.entry;
+const id = String(entry?.id ?? '').replace(/\.(md|mdx)$/, '').replace(/\/index$/, '') || 'index';
+const data = entry?.data ?? {};
+const isHome = id === 'index';
+const category = id.split('/')[0] ?? '';
+
+const labels: Record<string, string> = {
+  start: 'はじめる',
+  fishing: '釣り・米・料理',
+  brewing: '酒づくり',
+  towny: 'Towny',
+  quickshop: 'QuickShop',
+  life: '暮らし',
+  rules: 'ルール',
+  war: '戦争',
+  contributing: 'ガイド編集',
+  town: '町',
+};
+const label = labels[category] ?? 'ガイド';
+---
+
+{isHome ? (
+  <h1 id="_top" class="sr-only">{data.title}</h1>
+) : (
+  <header class="docs-page-head">
+    <p class="docs-page-head__eyebrow">GUIDE / {label}</p>
+    <h1 id="_top">{data.title}</h1>
+    {data.description && <p class="docs-page-head__lede">{data.description}</p>}
+  </header>
+)}
