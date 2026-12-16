@@ -62,7 +62,7 @@ for (const [file, { nodes }] of pages) {
       if (url.origin !== pageUrl.origin) continue;
       // メインサイト (https://hnmt.jp/) へのリンクは /docs/ の外でも許可する
       const mainSiteOnly = ['/territory/', '/territory', '/en/territory/', '/en/territory', '/staff/', '/en/staff/', '/me', '/discord/', '/en/discord/', '/docs'];
-      if (mainSiteOnly.includes(url.pathname) || url.pathname.startsWith('/media/')) continue;
+      if (mainSiteOnly.includes(url.pathname) || url.pathname.startsWith('/media/') || url.pathname.startsWith('/assets/video/')) continue;
       if (url.pathname === '/' && !url.search && !url.hash) continue;
       if (!url.pathname.startsWith(base)) {
         if (url.pathname === '/en/' || url.pathname === '/en') continue;
