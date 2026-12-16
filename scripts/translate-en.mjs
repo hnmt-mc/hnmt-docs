@@ -413,7 +413,7 @@ async function main() {
   let unchanged = 0;
   for (const rel of files) {
     const source = await readFile(join(ROOT, rel), 'utf8');
-    const hash = createHash('sha256').update(source.replace(/\\r\\n/g, '\\n')).digest('hex');
+    const hash = createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex');
     const outPath = join(OUT_ROOT, rel);
     if (!force && cache[rel] === hash && existsSync(outPath)) {
       unchanged++;
