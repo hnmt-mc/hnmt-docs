@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL;
 
   <div class="docs-footer__brand">
     <a class="docs-footer__site" href="https://hnmt.jp/">
-      <span class="docs-footer__mark" aria-hidden="true"></span>
+      <img class="docs-footer__logo" src={`${base}assets/logo.png`} alt="" width="40" height="40" loading="lazy" />
       <span>
         <strong>日ノ本鯖</strong>
         <small>HINOMOTO SERVER</small>
@@ -179,11 +179,13 @@ const base = import.meta.env.BASE_URL;
     text-decoration: none;
   }
 
-  .docs-footer__mark {
+  .docs-footer__logo {
     display: block;
-    width: 9px;
-    height: 9px;
-    background: var(--hn-red);
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 2px;
+    object-fit: cover;
   }
 
   .docs-footer__site > span:last-child {

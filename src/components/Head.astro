@@ -6,18 +6,20 @@ const rawId = String(route.entry?.id ?? '');
 const id = rawId.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '') || 'index';
 
 function pickImage(pageId: string): { file: string; alt: string } {
-  if (pageId === 'index') return { file: 'harbor.jpg', alt: '夕暮れの港と街並み — 日ノ本鯖' };
-  if (pageId.startsWith('start/')) return { file: 'harbor.jpg', alt: '夕暮れの港と街並み — 日ノ本鯖' };
-  if (pageId.startsWith('rules/')) return { file: 'rules.jpg', alt: 'ルール — 日ノ本鯖' };
-  if (pageId.startsWith('war/')) return { file: 'war.jpg', alt: '戦争 — 日ノ本鯖' };
-  if (pageId.startsWith('brewing/')) return { file: 'brewing.jpg', alt: '醸造 — 日ノ本鯖' };
+  const inCategory = (category: string) => pageId === category || pageId.startsWith(`${category}/`);
+  if (pageId === 'index' || inCategory('start')) {
+    return { file: 'harbor.jpg', alt: '夕暮れの港と街並み — 日ノ本鯖' };
+  }
+  if (inCategory('rules')) return { file: 'rules.jpg', alt: 'ルール — 日ノ本鯖' };
+  if (inCategory('war')) return { file: 'war.jpg', alt: '夜の島に伸びるビーコンの光 — 日ノ本鯖' };
+  if (inCategory('brewing')) return { file: 'brewing.jpg', alt: '醸造 — 日ノ本鯖' };
   if (/^fishing\/(cooking|kome|rice|food|zukan)/.test(pageId)) {
     return { file: 'cooking.jpg', alt: '料理・米作り — 日ノ本鯖' };
   }
-  if (pageId.startsWith('fishing/')) return { file: 'pier.jpg', alt: '朝の桟橋で釣りをするプレイヤー — 日ノ本鯖' };
-  if (pageId.startsWith('towny/')) return { file: 'harbor-town.jpg', alt: '港町を見下ろす夕暮れの風景 — 日ノ本鯖' };
-  if (pageId.startsWith('quickshop/')) return { file: 'player.jpg', alt: '店先に立つプレイヤー — 日ノ本鯖' };
-  if (pageId.startsWith('life/')) return { file: 'interior.jpg', alt: '家の中でくつろぐ猫と桜 — 日ノ本鯖' };
+  if (inCategory('fishing')) return { file: 'pier.jpg', alt: '朝の桟橋で釣りをするプレイヤー — 日ノ本鯖' };
+  if (inCategory('towny')) return { file: 'harbor-town.jpg', alt: '港町を見下ろす夕暮れの風景 — 日ノ本鯖' };
+  if (inCategory('quickshop')) return { file: 'player.jpg', alt: '店先に立つプレイヤー — 日ノ本鯖' };
+  if (inCategory('life')) return { file: 'interior.jpg', alt: '家の中でくつろぐ猫と桜 — 日ノ本鯖' };
   if (pageId.startsWith('contributing')) return { file: 'guide-edit.jpg', alt: 'ガイド編集 — 日ノ本鯖' };
   return { file: 'harbor.jpg', alt: '夕暮れの港と街並み — 日ノ本鯖' };
 }
