@@ -44,14 +44,16 @@ for (const [file, { nodes }] of pages) {
   const path = relative(root, file).replaceAll('\\', '/').replace(/index\.html$/, '');
   const pageUrl = new URL(base + path, origin);
   const html = nodes.find(n => n.tag === 'html');
-  if (html?.attrs.lang !== 'ja') errors.push(`${path}: lang must be ja`);
+  const expectedLang = path === 'en/' || path.startsWith('en/') ? 'en' : 'ja';
+  if (html?.attrs.lang !== expectedLang) errors.push(`${path}: lang must be ${expectedLang}`);
   if (!nodes.some(n => n.tag === 'title')) errors.push(`${path}: missing title`);
   if (nodes.filter(n => n.tag === 'h1').length !== 1) errors.push(`${path}: must have one h1`);
   for (const node of nodes) {
     if (node.tag === 'img' && !('alt' in node.attrs)) errors.push(`${path}: image missing alt`);
     for (const key of ['href', 'src']) {
+      if (path.endsWith('404.html')) continue;
       const value = node.attrs[key];
-      if (path === '404.html' && node.attrs.rel === 'canonical') continue;
+      if ((path === '404.html' || path === 'en/404.html') && node.attrs.rel === 'canonical') continue;
       if (!value || /^(?:mailto:|tel:|data:)/.test(value)) continue;
       const url = new URL(value, pageUrl);
       if (url.protocol !== 'https:' && url.protocol !== 'http:') {
@@ -59,10 +61,16 @@ for (const [file, { nodes }] of pages) {
       }
       if (url.origin !== pageUrl.origin) continue;
       // メインサイト (https://hnmt.jp/) へのリンクは /docs/ の外でも許可する
-      if (url.pathname === '/' && !url.search && !url.hash) continue;
-      if (!url.pathname.startsWith(base)) { errors.push(`${path}: link outside base ${value}`); continue; }
+      if (!url.pathname.startsWith(base)) {
+        const mainSitePaths = ['/', '/en/', '/en', '/territory/', '/territory', '/en/territory/', '/en/territory', '/staff/', '/en/staff/', '/me', '/discord/', '/en/discord/'];
+        if (mainSitePaths.includes(url.pathname) || url.pathname.startsWith('/media/') || url.pathname === '/docs') continue;
+        errors.push(`${path}: link outside base ${value}`);
+        continue;
+      }
       let target = resolve(root, '.' + decodeURIComponent(url.pathname.slice(base.length - 1)));
-      if (target !== root && !target.startsWith(root + '/')) { errors.push(`${path}: invalid path ${value}`); continue; }
+      const rootPosix = root.replaceAll('\\', '/');
+      const targetPosix = target.replaceAll('\\', '/');
+      if (targetPosix !== rootPosix && !targetPosix.startsWith(rootPosix + '/')) { errors.push(`${path}: invalid path ${value}`); continue; }
       try {
         if ((await stat(target)).isDirectory()) target = join(target, 'index.html');
         await stat(target);

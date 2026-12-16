@@ -3,7 +3,7 @@ import DefaultHead from '@astrojs/starlight/components/Head.astro';
 
 const route = Astro.locals.starlightRoute as unknown as { entry?: { id?: string } };
 const rawId = String(route.entry?.id ?? '');
-const id = rawId.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '') || 'index';
+const id = rawId.replace(/^en\//, '').replace(/^en$/, 'index').replace(/\.(md|mdx)$/, '').replace(/\/index$/, '') || 'index';
 
 function pickImage(pageId: string): { file: string; alt: string } {
   const inCategory = (category: string) => pageId === category || pageId.startsWith(`${category}/`);

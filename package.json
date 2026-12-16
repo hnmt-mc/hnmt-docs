@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "check": "astro check",
+    "translate:en": "node scripts/translate-en.mjs && node scripts/fix-en-anchors.mjs",
+    "prebuild": "node scripts/translate-en.mjs && node scripts/fix-en-anchors.mjs",
     "build": "astro build",
     "validate": "node scripts/validate-build.mjs",
     "preview": "astro preview --host 127.0.0.1"

@@ -4,17 +4,51 @@ import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import Pagination from 'virtual:starlight/components/Pagination';
 
 const base = import.meta.env.BASE_URL;
+const route = Astro.locals.starlightRoute as unknown as { lang?: string };
+const lang = route?.lang === 'en' ? 'en' : 'ja';
+const t =
+  lang === 'en'
+    ? {
+        joinEyebrow: '07 / JOIN — GET STARTED',
+        joinTitle: 'Start your life on the islands.',
+        joinBody: 'Join the Discord and take your first step. The guide is always here when you need it.',
+        joinCta: 'Join on Discord',
+        tagline: 'The official guide to daily life, rice farming and fishing.',
+        linksLabel: 'Related links',
+        site: 'Main site',
+        territory: 'Territory map',
+        fontSize: 'Text size',
+        small: 'S',
+        medium: 'M',
+        large: 'L',
+        xlarge: 'XL',
+      }
+    : {
+        joinEyebrow: '07 / JOIN — 参加する',
+        joinTitle: 'この島で、暮らしを始めよう。',
+        joinBody: 'Discordに参加して、最初の一日へ。ガイドはいつでもここにあります。',
+        joinCta: 'Discordで参加する',
+        tagline: '暮らし・米づくり・釣りの公式ガイド。',
+        linksLabel: '関連リンク',
+        site: '本サイト',
+        territory: '領土マップ',
+        fontSize: '文字サイズ',
+        small: '小',
+        medium: '中',
+        large: '大',
+        xlarge: '特大',
+      };
 ---
 
 <footer class="sl-flex docs-footer">
   <div class="docs-join" style={`--docs-cta-image: url('${base}assets/scene-harbor.jpg')`}>
     <div class="docs-join__copy">
-      <span>06 / JOIN — 参加する</span>
-      <strong>この島で、暮らしを始めよう。</strong>
-      <small>Discordに参加して、最初の一日へ。ガイドはいつでもここにあります。</small>
+      <span>{t.joinEyebrow}</span>
+      <strong>{t.joinTitle}</strong>
+      <small>{t.joinBody}</small>
     </div>
     <a class="docs-join__cta" href="https://discord.gg/Dbs8zzzQak" target="_blank" rel="noopener noreferrer">
-      Discordで参加する
+      {t.joinCta}
       <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -27,10 +61,10 @@ const base = import.meta.env.BASE_URL;
         <small>HINOMOTO SERVER</small>
       </span>
     </a>
-    <p>暮らし・米づくり・釣りの公式ガイド。</p>
-    <nav class="docs-footer__links" aria-label="関連リンク">
-      <a href="https://hnmt.jp/">本サイト</a>
-      <a href="https://hnmt.jp/territory/">領土マップ</a>
+    <p>{t.tagline}</p>
+    <nav class="docs-footer__links" aria-label={t.linksLabel}>
+      <a href="https://hnmt.jp/">{t.site}</a>
+      <a href={lang === 'en' ? 'https://hnmt.jp/en/territory/' : 'https://hnmt.jp/territory/'}>{t.territory}</a>
       <a href="https://discord.gg/Dbs8zzzQak">Discord</a>
       <a href="https://github.com/hnmt-mc/hnmt-docs">GitHub</a>
     </nav>
@@ -41,12 +75,12 @@ const base = import.meta.env.BASE_URL;
   </div>
   <Pagination />
 
-  <div class="font-size-control" role="group" aria-label="文字サイズ">
-    <span class="font-size-control__label">文字</span>
-    <button type="button" data-font-size="small" aria-pressed="false">小</button>
-    <button type="button" data-font-size="medium" aria-pressed="true">中</button>
-    <button type="button" data-font-size="large" aria-pressed="false">大</button>
-    <button type="button" data-font-size="xlarge" aria-pressed="false">特大</button>
+  <div class="font-size-control" role="group" aria-label={t.fontSize}>
+    <span class="font-size-control__label">{lang === 'en' ? 'Text' : '文字'}</span>
+    <button type="button" data-font-size="small" aria-pressed="false">{t.small}</button>
+    <button type="button" data-font-size="medium" aria-pressed="true">{t.medium}</button>
+    <button type="button" data-font-size="large" aria-pressed="false">{t.large}</button>
+    <button type="button" data-font-size="xlarge" aria-pressed="false">{t.xlarge}</button>
   </div>
 </footer>
 
