@@ -1,0 +1,13 @@
+---
+const route = Astro.locals.starlightRoute as unknown as {
+  lang?: string;
+  siteTitle?: string;
+  siteTitleHref?: string;
+};
+const lang = route.lang === 'en' ? 'en' : 'ja';
+const title = lang === 'en' ? 'Hinomoto Server Guide' : route.siteTitle ?? '日ノ本鯖 ガイド';
+---
+
+<a href={route.siteTitleHref ?? '/'} class="site-title sl-flex">
+  <span translate="no">{title}</span>
+</a>
