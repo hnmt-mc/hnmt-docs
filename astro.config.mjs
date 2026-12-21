@@ -1,7 +1,26 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import tableWrapPlugin from './src/plugins/rehype-table-wrap.mjs';
 
 const base = process.env.SITE_BASE || '/docs/';
+
+/**
+ * Starlight registers its Sätteri plugins during `astro:config:setup`.
+ * Appending ours after it keeps the Markdown pipeline on Sätteri (the Astro
+ * default) without adding a dependency just for one small table transform.
+ */
+const tableWrapIntegration = {
+  name: 'hnmt-table-wrap',
+  hooks: {
+    'astro:config:setup': ({ config }) => {
+      const hastPlugins = config.markdown?.processor?.options?.hastPlugins;
+      if (Array.isArray(hastPlugins)) {
+        hastPlugins.push(tableWrapPlugin);
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: process.env.SITE_URL || 'https://hnmt.jp',
   base,
@@ -59,5 +78,5 @@ export default defineConfig({
         ],
       },
     ],
-  })],
+  }), tableWrapIntegration],
 });
