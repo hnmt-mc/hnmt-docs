@@ -71,7 +71,7 @@ Resident tax and land tax may be charged separately.
 The percentage tax rate, upper limit, exempt positions, and treatment in cases of inability to pay vary depending on the settings.
 If the town's bank balance runs out, it could lead to bankruptcy or the disappearance of the town, so keep checking even after the town is established.
 
-When a town or country is peaceful, you will pay **1ryo x number of chunks** as a neutrality maintenance fee every day. A country is the sum of the number of chunks of towns it belongs to.
+When a town or country is peaceful, you will pay a neutrality maintenance fee every day: **10 ryo per day** for a town and **50 ryo per day** for a nation. The amount does not change with the number of chunks.
 
 ## For the mayor: Tax and initial price of land for sale
 
