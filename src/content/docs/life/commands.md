@@ -172,6 +172,7 @@ TownyChatの町チャットなどは、[チャットの案内](../chat/)にま�
 | `/afk` | [離席表示](../convenience/#離席表示)を切り替える |
 | `/nv` | [暗視](../convenience/#暗視)を切り替える |
 | `/bottle` | [経験値を瓶にする](../bottle/)。`stats`・`until`・`get`・`store`を続けて入力 |
+| `/mending` | [道具を経験値で直す](../mending/)。`/mending 80` のように割合も指定できる |
 | `/marry` | [結婚する](../marriage/)。`/kekkon`も同じ |
 | `/yoake` | [夜明け投票](../convenience/#夜明け投票)をする |
 | `/vote` | [投票ページ](../vote/)のリンクを出す |
